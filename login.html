@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" class="is-preload">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign In · Stackly Security Platform</title>
+  <meta name="description" content="Sign in to your Stackly protection portal to manage devices, threats, privacy controls and licenses." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0F1419" />
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/premium-responsive.css" />
+</head>
+<body>
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="vault-stack">
+        <span class="vault-stack__ring vault-stack__ring--1"></span>
+        <span class="vault-stack__ring vault-stack__ring--2"></span>
+        <span class="vault-stack__ring vault-stack__ring--3"></span>
+        <img class="vault-stack__logo" src="images/logo-mark.svg" alt="" />
+      </div>
+      <span class="stamp preloader__stamp">Protect · Privacy · Peace</span>
+      <p class="preloader__label">Securing your session</p>
+    </div>
+  </div>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--a"></span>
+    <span class="aurora__blob aurora__blob--b"></span>
+  </div>
+
+  <main class="auth-page">
+    <div class="auth-wrap">
+      <div class="auth-card" data-reveal>
+        <div class="auth-card__head">
+          <a href="index.html" class="auth-brand" aria-label="Stackly home">
+            <img src="images/stackly-security-logo.webp" class="auth-brand__logo" alt="Stackly" width="150" height="42" />
+          </a>
+          <span class="stamp auth-card__eyebrow">Protect · Privacy · Peace</span>
+          <h1 class="auth-card__title">Welcome back</h1>
+          <p class="auth-card__lead">Sign in to your protection portal to review devices, threats and privacy controls.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <fieldset class="field" style="margin-bottom: 0;">
+            <legend class="field-label" id="login-role-label" style="margin-bottom: 12px;">
+              Sign in as <span class="req">*</span>
+            </legend>
+            <div class="role-select" role="radiogroup" aria-labelledby="login-role-label">
+              <label class="role-option">
+                <input type="radio" name="role" value="client" checked />
+                <span class="role-option-card">
+                  <span class="role-option-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path>
+                    </svg>
+                  </span>
+                  <span class="role-option-text">
+                    <span class="role-option-title">Customer</span>
+                    <span class="role-option-desc">Manage your protected devices</span>
+                  </span>
+                </span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="admin" />
+                <span class="role-option-card">
+                  <span class="role-option-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path>
+                    </svg>
+                  </span>
+                  <span class="role-option-text">
+                    <span class="role-option-title">Admin</span>
+                    <span class="role-option-desc">Operate the security console</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <span class="form-error" id="role-error">Choose a role to continue.</span>
+          </fieldset>
+
+          <div class="field" style="margin-top: 20px;">
+            <label class="field-label" for="login-name">Name <span class="req">*</span></label>
+            <input class="field-input" type="text" id="login-name" name="name" autocomplete="name" placeholder="Enter full name" aria-describedby="login-name-error" />
+            <span class="form-error" id="login-name-error">Enter your full name.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="login-email">Email <span class="req">*</span></label>
+            <input class="field-input" type="email" id="login-email" name="email" autocomplete="email" placeholder="Enter your mail" aria-describedby="login-email-error" />
+            <span class="form-error" id="login-email-error">Enter a valid email address.</span>
+          </div>
+
+          <div class="field" style="margin-bottom: 28px;">
+            <label class="field-label" for="login-password">Password <span class="req">*</span></label>
+            <input class="field-input" type="password" id="login-password" name="password" autocomplete="current-password" placeholder="••••••••" aria-describedby="login-password-error" />
+            <span class="form-error" id="login-password-error">Password must be at least 6 characters.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+
+          <p class="auth-card__foot">New to Stackly? <a href="register.html">Create an account</a></p>
+        </form>
+
+        <a href="404.html" class="auth-forgot">Forgot password?</a>
+
+        <a href="index.html" class="auth-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Go back
+        </a>
+      </div>
+
+      <p class="auth-footnote">Demo environment — no real credentials required. Any name, email and password will sign you in.</p>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

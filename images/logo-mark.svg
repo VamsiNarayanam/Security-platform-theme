@@ -1,0 +1,16 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stacklyMarkTitle">
+  <title id="stacklyMarkTitle">Stackly mark</title>
+  <defs>
+    <linearGradient id="stacklyMarkGrad" x1="3" y1="37" x2="37" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#18E0A6"/>
+      <stop offset="1" stop-color="#4C8DFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="13" y="3" width="24" height="24" rx="7" fill="url(#stacklyMarkGrad)" opacity="0.28"/>
+  <rect x="8" y="8" width="24" height="24" rx="7" fill="url(#stacklyMarkGrad)" opacity="0.55"/>
+  <rect x="3" y="13" width="24" height="24" rx="7" fill="url(#stacklyMarkGrad)"/>
+
+  <circle cx="15" cy="22.4" r="2.3" fill="#0B0F14"/>
+  <rect x="13.7" y="23.8" width="2.6" height="5.2" rx="1.2" fill="#0B0F14"/>
+</svg>

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" class="is-preload">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Portal · Stackly Security Platform</title>
+  <meta name="description" content="Manage your protected devices, review threats, and control your privacy from the Stackly customer portal." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F1419" />
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/premium-responsive.css" />
+</head>
+<body class="dash-body" data-dash-role="client">
+
+  <div class="dash-overlay" data-overlay></div>
+
+  <div class="dash-shell">
+    <aside class="dash-sidebar" aria-label="Primary">
+      <div class="dash-sidebar__head">
+        <img src="images/stackly-security-logo.webp" alt="Stackly" class="dash-sidebar__logo" width="150" height="42" />
+      </div>
+
+      <nav class="dash-nav" aria-label="Dashboard sections">
+        <a class="dash-nav__link" href="#overview" data-label="Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>
+          Overview
+        </a>
+        <a class="dash-nav__link" href="#devices" data-label="Devices">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"></rect><line x1="2" y1="19" x2="22" y2="19"></line></svg>
+          Devices
+        </a>
+        <a class="dash-nav__link" href="#threats" data-label="Threats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="16.2" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+          Threats
+        </a>
+        <a class="dash-nav__link" href="#privacy" data-label="Privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          Privacy
+        </a>
+        <a class="dash-nav__link" href="#licenses" data-label="Licenses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="15" r="4"></circle><line x1="10" y1="12" x2="20" y2="2"></line><line x1="15" y1="7" x2="18" y2="10"></line></svg>
+          Licenses
+        </a>
+        <a class="dash-nav__link" href="#tickets" data-label="Support">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4V4z"></path></svg>
+          Support
+        </a>
+        <a class="dash-nav__link" href="#profile" data-label="Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg>
+          Profile
+        </a>
+      </nav>
+
+      <div class="dash-sidebar__foot">
+        <a href="login.html" class="dash-nav__link" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <button type="button" class="dash-menu-btn" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+
+        <div class="dash-topbar__title">
+          <span class="dash-topbar__title-main" data-topbar-title>Overview</span>
+          <span class="dash-topbar__subtitle">Customer Portal</span>
+        </div>
+
+        <div class="dash-user">
+          <div class="dash-avatar" data-user-avatar>JB</div>
+          <div class="dash-user__meta">
+            <span class="dash-user__name" data-user-name>Jordan Blake</span>
+            <span class="dash-user__email" data-user-email>jordan.blake@example.com</span>
+          </div>
+        </div>
+
+        <button type="button" class="dash-logout" data-logout aria-label="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </header>
+
+      <main class="dash-content">
+
+        <section class="dash-section" id="overview">
+          <div class="dash-section__head">
+            <div>
+              <h1 class="dash-section__title">Welcome back, <span data-user-name>Jordan</span></h1>
+              <p class="dash-section__lead">Here's your protection status as of today, 2:14 PM.</p>
+            </div>
+            <span class="status-pill status-pill--protected">All systems protected</span>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom: 24px;">
+            <div class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">Protected</span>
+              <span class="kpi-card__label">Protection Status</span>
+              <span class="kpi-card__trend is-up">Real-time monitoring active</span>
+            </div>
+
+            <div class="kpi-card kpi-card--accent">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"></rect><line x1="2" y1="19" x2="22" y2="19"></line></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">4</span>
+              <span class="kpi-card__label">Devices Protected</span>
+              <span class="kpi-card__trend">of 5 licensed seats</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 16 14"></polyline></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">2h ago</span>
+              <span class="kpi-card__label">Last Full Scan</span>
+              <span class="kpi-card__trend">Next scheduled scan in 6h</span>
+            </div>
+
+            <div class="kpi-card kpi-card--warning">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="16.2" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">128</span>
+              <span class="kpi-card__label">Threats Blocked (30d)</span>
+              <span class="kpi-card__trend is-up">+12 this week</span>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Protection Score</div>
+                  <div class="dash-panel__sub">Based on scans, updates &amp; settings</div>
+                </div>
+              </div>
+              <div class="progress-row">
+                <div class="progress-row__head">
+                  <span class="progress-row__label">Overall score</span>
+                  <span class="progress-row__value">92 / 100</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar__fill" data-percent="92"></div>
+                </div>
+              </div>
+              <p class="dash-note">Enable automatic updates on your Guest Laptop to reach a perfect score.</p>
+            </div>
+
+            <div class="dash-panel span-8">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Quick Actions</div>
+                  <div class="dash-panel__sub">Common tasks, one click away</div>
+                </div>
+              </div>
+              <div class="quick-action-grid">
+                <button type="button" class="quick-action">
+                  <span class="quick-action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg>
+                  </span>
+                  <span class="quick-action__label">Run Quick Scan</span>
+                  <span class="quick-action__desc">Scans active processes</span>
+                </button>
+                <button type="button" class="quick-action">
+                  <span class="quick-action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                  </span>
+                  <span class="quick-action__label">Lock This Device</span>
+                  <span class="quick-action__desc">Remote-lock in seconds</span>
+                </button>
+                <button type="button" class="quick-action">
+                  <span class="quick-action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"></path><path d="M15 2v5h5"></path></svg>
+                  </span>
+                  <span class="quick-action__label">View Threat Report</span>
+                  <span class="quick-action__desc">Last 30 days</span>
+                </button>
+                <button type="button" class="quick-action">
+                  <span class="quick-action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4V4z"></path></svg>
+                  </span>
+                  <span class="quick-action__label">Contact Support</span>
+                  <span class="quick-action__desc">Avg. reply in 2h</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="devices">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Linked Devices</h2>
+              <p class="dash-section__lead">Every device protected under your Stackly plan.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto-404>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Device
+            </button>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-table-wrap">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>Device</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Last Active</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"></rect><line x1="2" y1="19" x2="22" y2="19"></line></svg></span>
+                        <span>Jordan's MacBook Pro<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">macOS 14.5</span></span>
+                      </span>
+                    </td>
+                    <td>Laptop</td>
+                    <td><span class="status-pill status-pill--safe">Protected</span></td>
+                    <td>Just now</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="Scan device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg></button>
+                        <button type="button" class="icon-btn" aria-label="Lock device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"></rect><line x1="8" y1="20" x2="16" y2="20"></line><line x1="12" y1="16" x2="12" y2="20"></line></svg></span>
+                        <span>Home Office Desktop<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">Windows 11</span></span>
+                      </span>
+                    </td>
+                    <td>Desktop</td>
+                    <td><span class="status-pill status-pill--safe">Protected</span></td>
+                    <td>5 minutes ago</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="Scan device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg></button>
+                        <button type="button" class="icon-btn" aria-label="Lock device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg></span>
+                        <span>Jordan's iPhone 15<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">iOS 17.5</span></span>
+                      </span>
+                    </td>
+                    <td>Phone</td>
+                    <td><span class="status-pill status-pill--safe">Protected</span></td>
+                    <td>12 minutes ago</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="Scan device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg></button>
+                        <button type="button" class="icon-btn" aria-label="Lock device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg></span>
+                        <span>Kitchen iPad<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">iPadOS 17.5</span></span>
+                      </span>
+                    </td>
+                    <td>Tablet</td>
+                    <td><span class="status-pill status-pill--safe">Protected</span></td>
+                    <td>1 hour ago</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="Scan device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg></button>
+                        <button type="button" class="icon-btn" aria-label="Lock device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"></rect><line x1="2" y1="19" x2="22" y2="19"></line></svg></span>
+                        <span>Guest Laptop<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">Windows 10 · update required</span></span>
+                      </span>
+                    </td>
+                    <td>Laptop</td>
+                    <td><span class="status-pill status-pill--warning">Needs attention</span></td>
+                    <td>3 days ago</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="Scan device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg></button>
+                        <button type="button" class="icon-btn" aria-label="Remove device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"></path><path d="M9 7V4h6v3"></path></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="threats">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Recent Detections</h2>
+              <p class="dash-section__lead">Threats caught and neutralized across your devices.</p>
+            </div>
+            <span class="status-pill status-pill--neutral">Last 30 days</span>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-8">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">Detection Timeline</div>
+              </div>
+              <div class="dash-list">
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"></path><line x1="12" y1="9" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"></circle></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Trojan.GenericKD blocked</div>
+                    <div class="dash-list__meta">Home Office Desktop · Quarantined automatically</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--danger">Blocked</span>
+                    <span class="text-faint" style="font-size:.78rem;">2h ago</span>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="3 7 12 13 21 7"></polyline></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Phishing link blocked in Mail</div>
+                    <div class="dash-list__meta">Jordan's iPhone 15 · Sender flagged &amp; reported</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--warning">Flagged</span>
+                    <span class="text-faint" style="font-size:.78rem;">Yesterday</span>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3c3 3.5 3 14.5 0 18"></path><path d="M12 3c-3 3.5-3 14.5 0 18"></path></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">1,204 trackers blocked</div>
+                    <div class="dash-list__meta">Across all browsers · This month</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--safe">Blocked</span>
+                    <span class="text-faint" style="font-size:.78rem;">Ongoing</span>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Suspicious login attempt blocked</div>
+                    <div class="dash-list__meta">New device from Warsaw, PL · Access denied</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--danger">Blocked</span>
+                    <span class="text-faint" style="font-size:.78rem;">4 days ago</span>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Adware.BrowserHijack removed</div>
+                    <div class="dash-list__meta">Guest Laptop · Cleaned during scheduled scan</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--neutral">Removed</span>
+                    <span class="text-faint" style="font-size:.78rem;">3 days ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">Quarantine</div>
+              </div>
+              <div class="dash-list">
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"></path><path d="M15 2v5h5"></path></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title" style="font-size:.84rem;">invoice_2024.exe</div>
+                    <div class="dash-list__meta">Trojan.GenericKD</div>
+                  </div>
+                  <div class="table-actions">
+                    <button type="button" class="icon-btn" aria-label="Delete file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"></path><path d="M9 7V4h6v3"></path></svg></button>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"></path><path d="M15 2v5h5"></path></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title" style="font-size:.84rem;">setup_helper.dll</div>
+                    <div class="dash-list__meta">Adware.BrowserHijack</div>
+                  </div>
+                  <div class="table-actions">
+                    <button type="button" class="icon-btn" aria-label="Delete file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"></path><path d="M9 7V4h6v3"></path></svg></button>
+                  </div>
+                </div>
+              </div>
+              <p class="dash-note">Quarantined items are auto-deleted after 30 days.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="privacy">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Privacy Vault</h2>
+              <p class="dash-section__lead">Control what your devices are allowed to share.</p>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-8">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">Protection Controls</div>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Webcam Protection</div>
+                  <div class="toggle-row__desc">Block unauthorized access to your camera</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Microphone Protection</div>
+                  <div class="toggle-row__desc">Block unauthorized access to your microphone</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Tracker Blocking</div>
+                  <div class="toggle-row__desc">Stop ad networks from following you online</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Data Breach Monitoring</div>
+                  <div class="toggle-row__desc">Alert me if my email appears in a breach</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">VPN Auto-Connect on Public Wi-Fi</div>
+                  <div class="toggle-row__desc">Automatically secure your connection off-network</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">This Month</div>
+              </div>
+              <div class="progress-row" style="margin-bottom: 20px;">
+                <div class="progress-row__head">
+                  <span class="progress-row__label">Trackers blocked</span>
+                  <span class="progress-row__value">1,204</span>
+                </div>
+                <div class="progress-bar progress-bar--accent">
+                  <div class="progress-bar__fill" data-percent="78"></div>
+                </div>
+              </div>
+              <div class="progress-row" style="margin-bottom: 20px;">
+                <div class="progress-row__head">
+                  <span class="progress-row__label">Webcam attempts blocked</span>
+                  <span class="progress-row__value">3</span>
+                </div>
+                <div class="progress-bar progress-bar--warning">
+                  <div class="progress-bar__fill" data-percent="15"></div>
+                </div>
+              </div>
+              <div class="progress-row">
+                <div class="progress-row__head">
+                  <span class="progress-row__label">Breach scans run</span>
+                  <span class="progress-row__value">30 / 30</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar__fill" data-percent="100"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="licenses">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Plan &amp; Licenses</h2>
+              <p class="dash-section__lead">Manage your subscription and device seats.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-goto-404>Upgrade Plan</button>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-8">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Stackly Total Protection</div>
+                  <div class="dash-panel__sub">Annual billing · renews Aug 14, 2026</div>
+                </div>
+                <span class="status-pill status-pill--safe">Active</span>
+              </div>
+              <div class="progress-row" style="margin-bottom: 20px;">
+                <div class="progress-row__head">
+                  <span class="progress-row__label">Seats used</span>
+                  <span class="progress-row__value">4 / 5</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar__fill" data-percent="80"></div>
+                </div>
+              </div>
+              <hr class="panel-divider" />
+              <div class="dash-list">
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Real-time threat protection</div>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Privacy vault &amp; tracker blocking</div>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Unlimited VPN data</div>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Priority support</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">Billing</div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Plan</div>
+                  <div class="toggle-row__desc">Total Protection · 5 seats</div>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Price</div>
+                  <div class="toggle-row__desc">$89.99 / year</div>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Next renewal</div>
+                  <div class="toggle-row__desc">August 14, 2026</div>
+                </div>
+              </div>
+              <div class="toggle-row" style="border-bottom: none;">
+                <div>
+                  <div class="toggle-row__title">Payment method</div>
+                  <div class="toggle-row__desc">Visa •••• 4471</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block" style="margin-top: 12px;">Manage Billing</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="tickets">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Support Tickets</h2>
+              <p class="dash-section__lead">Track conversations with the Stackly support team.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-goto-404>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              New Ticket
+            </button>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-table-wrap">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="is-strong">#TCK-1042</td>
+                    <td>VPN disconnects randomly on iPhone</td>
+                    <td><span class="status-pill status-pill--warning">In progress</span></td>
+                    <td>1 day ago</td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">#TCK-1031</td>
+                    <td>Question about license transfer</td>
+                    <td><span class="status-pill status-pill--safe">Resolved</span></td>
+                    <td>5 days ago</td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">#TCK-1005</td>
+                    <td>False positive flagged on installer</td>
+                    <td><span class="status-pill status-pill--safe">Resolved</span></td>
+                    <td>3 weeks ago</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="profile">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Profile &amp; Settings</h2>
+              <p class="dash-section__lead">Your account details and notification preferences.</p>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-8">
+              <div class="profile-head">
+                <div class="profile-head__avatar" data-user-avatar>JB</div>
+                <div>
+                  <div class="profile-head__name" data-user-name>Jordan Blake</div>
+                  <div class="profile-head__email" data-user-email>jordan.blake@example.com</div>
+                </div>
+                <span class="status-pill status-pill--info" style="margin-left: auto;" data-user-role>Customer</span>
+              </div>
+
+              <div class="profile-grid">
+                <div class="field">
+                  <label class="field-label" for="profile-name">Full name</label>
+                  <input class="field-input" type="text" id="profile-name" value="Jordan Blake" data-user-name-input />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="profile-email">Email address</label>
+                  <input class="field-input" type="email" id="profile-email" value="jordan.blake@example.com" data-user-email-input />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="profile-phone">Phone number</label>
+                  <input class="field-input" type="tel" id="profile-phone" value="+1 (555) 019-2247" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="profile-tz">Time zone</label>
+                  <input class="field-input" type="text" id="profile-tz" value="Eastern Time (US &amp; Canada)" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" data-save-profile>Save changes</button>
+            </div>
+
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">Notifications</div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Email alerts</div>
+                  <div class="toggle-row__desc">Threats &amp; scan summaries</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">SMS alerts</div>
+                  <div class="toggle-row__desc">Critical threats only</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+              <div class="toggle-row" style="border-bottom: none;">
+                <div>
+                  <div class="toggle-row__title">Two-factor authentication</div>
+                  <div class="toggle-row__desc">Extra layer on sign-in</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

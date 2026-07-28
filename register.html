@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="is-preload">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Account · Stackly Security Platform</title>
+  <meta name="description" content="Create your Stackly account to start protecting your devices, privacy and data in minutes." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0F1419" />
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/premium-responsive.css" />
+</head>
+<body>
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="vault-stack">
+        <span class="vault-stack__ring vault-stack__ring--1"></span>
+        <span class="vault-stack__ring vault-stack__ring--2"></span>
+        <span class="vault-stack__ring vault-stack__ring--3"></span>
+        <img class="vault-stack__logo" src="images/logo-mark.svg" alt="" />
+      </div>
+      <span class="stamp preloader__stamp">Protect · Privacy · Peace</span>
+      <p class="preloader__label">Securing your session</p>
+    </div>
+  </div>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--a"></span>
+    <span class="aurora__blob aurora__blob--b"></span>
+  </div>
+
+  <main class="auth-page">
+    <div class="auth-wrap">
+      <div class="auth-card" data-reveal>
+        <div class="auth-card__head">
+          <a href="index.html" class="auth-brand" aria-label="Stackly home">
+            <img src="images/stackly-security-logo.webp" class="auth-brand__logo" alt="Stackly" width="150" height="42" />
+          </a>
+          <span class="stamp auth-card__eyebrow">Protect · Privacy · Peace</span>
+          <h1 class="auth-card__title">Create your account</h1>
+          <p class="auth-card__lead">Set up a customer account to start protecting your devices and data today.</p>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="register-name">Name <span class="req">*</span></label>
+            <input class="field-input" type="text" id="register-name" name="name" autocomplete="name" placeholder="Enter full name" aria-describedby="register-name-error" />
+            <span class="form-error" id="register-name-error">Enter your full name.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="register-email">Email <span class="req">*</span></label>
+            <input class="field-input" type="email" id="register-email" name="email" autocomplete="email" placeholder="Enter your mail" aria-describedby="register-email-error" />
+            <span class="form-error" id="register-email-error">Enter a valid email address.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="register-password">Password <span class="req">*</span></label>
+            <input class="field-input" type="password" id="register-password" name="password" autocomplete="new-password" placeholder="••••••••" aria-describedby="register-password-error" />
+            <span class="form-error" id="register-password-error">Password must be at least 6 characters.</span>
+          </div>
+
+          <div class="field" style="margin-bottom: 28px;">
+            <label class="field-label" for="register-confirm">Confirm Password <span class="req">*</span></label>
+            <input class="field-input" type="password" id="register-confirm" name="confirmPassword" autocomplete="new-password" placeholder="••••••••" aria-describedby="register-confirm-error" />
+            <span class="form-error" id="register-confirm-error">Passwords do not match.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create account</button>
+
+          <p class="auth-card__foot">Already have an account? <a href="login.html">Sign in</a></p>
+        </form>
+
+        <a href="index.html" class="auth-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Go back
+        </a>
+      </div>
+
+      <p class="auth-footnote">Demo environment — creating an account signs you in instantly as a customer, no verification required.</p>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+@media (max-width: 1200px) {
+  .auth-page::before, .dash-shell::before {
+    width: 700px;
+    height: 700px;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero__shimmer { animation: none; }
+  .hero__watermark { animation: none; }
+  .clients__track { animation-duration: 26s; }
+}
+
+@media (max-width: 768px) {
+  body { background-attachment: scroll; }
+
+  .auth-page::before, .dash-shell::before {
+    width: 480px;
+    height: 480px;
+    opacity: 0.7;
+  }
+
+  .price-card--featured::before { display: none; }
+  .voice-slide__quote::before { font-size: 2.2rem; }
+
+  .progress-bar__fill::after { animation: none; }
+
+  [data-aos]:nth-child(2),
+  [data-aos]:nth-child(3),
+  [data-aos]:nth-child(4) { transition-delay: 0ms; }
+}
+
+@media (max-width: 480px) {
+  .preloader__plate::before { display: none; }
+  .vault-stack::after { display: none; }
+  .hero__mark { animation: none; }
+  .status-pill--protected::before, .status-pill--safe::before { animation: none; }
+  .btn--primary::after, .btn-primary::after { display: none; }
+}

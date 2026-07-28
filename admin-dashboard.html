@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en" class="is-preload">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Console · Stackly Security Platform</title>
+  <meta name="description" content="Operate the Stackly platform: monitor customer accounts, licenses, global threats and support queues." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F1419" />
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/premium-responsive.css" />
+</head>
+<body class="dash-body" data-dash-role="admin">
+
+  <div class="dash-overlay"></div>
+
+  <div class="dash-shell">
+    <aside class="dash-sidebar" aria-label="Primary">
+      <div class="dash-sidebar__head">
+        <img src="images/stackly-security-logo.webp" alt="Stackly" class="dash-sidebar__logo" width="150" height="42" />
+      </div>
+
+      <nav class="dash-nav" aria-label="Dashboard sections">
+        <a class="dash-nav__link" href="#overview" data-label="Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg>
+          Overview
+        </a>
+        <a class="dash-nav__link" href="#customers" data-label="Customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M2.5 20c1.2-3.6 3.8-5 6.5-5s5.3 1.4 6.5 5"></path><circle cx="17.5" cy="9" r="2.6"></circle><path d="M15.8 13c2 .1 4 1.3 4.9 4"></path></svg>
+          Customers
+        </a>
+        <a class="dash-nav__link" href="#licenses" data-label="Licenses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="15" r="4"></circle><line x1="10" y1="12" x2="20" y2="2"></line><line x1="15" y1="7" x2="18" y2="10"></line></svg>
+          Licenses
+        </a>
+        <a class="dash-nav__link" href="#threats" data-label="Threats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="16.2" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+          Threats
+        </a>
+        <a class="dash-nav__link" href="#tickets" data-label="Tickets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4V4z"></path></svg>
+          Tickets
+        </a>
+        <a class="dash-nav__link" href="#team" data-label="Team">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M2.5 20c1.2-3.6 3.8-5 6.5-5s5.3 1.4 6.5 5"></path><circle cx="17.5" cy="9" r="2.6"></circle><path d="M15.8 13c2 .1 4 1.3 4.9 4"></path></svg>
+          Team
+        </a>
+        <a class="dash-nav__link" href="#reports" data-label="Reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"></path><path d="M15 2v5h5"></path></svg>
+          Reports
+        </a>
+        <a class="dash-nav__link" href="#settings" data-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"></circle><line x1="4" y1="12" x2="20" y2="12"></line><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle><line x1="4" y1="18" x2="20" y2="18"></line><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"></circle></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="dash-sidebar__foot">
+        <a href="login.html" class="dash-nav__link" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <button type="button" class="dash-menu-btn" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+
+        <div class="dash-topbar__title">
+          <span class="dash-topbar__title-main" data-topbar-title>Overview</span>
+          <span class="dash-topbar__subtitle">Admin Console</span>
+        </div>
+
+        <div class="dash-user">
+          <div class="dash-avatar" data-user-avatar>AM</div>
+          <div class="dash-user__meta">
+            <span class="dash-user__name" data-user-name>Alex Moreno</span>
+            <span class="dash-user__email" data-user-email>alex.moreno@stackly.io</span>
+          </div>
+        </div>
+
+        <button type="button" class="dash-logout" data-logout aria-label="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </header>
+
+      <main class="dash-content">
+
+        <section class="dash-section" id="overview">
+          <div class="dash-section__head">
+            <div>
+              <h1 class="dash-section__title">Welcome back, <span data-user-name>Alex</span></h1>
+              <p class="dash-section__lead">Platform-wide status as of today, 2:14 PM.</p>
+            </div>
+            <span class="status-pill status-pill--safe">Operational</span>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom: 24px;">
+            <div class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">99.98%</span>
+              <span class="kpi-card__label">Platform Health</span>
+              <span class="kpi-card__trend is-up">30-day uptime</span>
+            </div>
+
+            <div class="kpi-card kpi-card--accent">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="15" r="4"></circle><line x1="10" y1="12" x2="20" y2="2"></line><line x1="15" y1="7" x2="18" y2="10"></line></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">4,812</span>
+              <span class="kpi-card__label">Active Licenses</span>
+              <span class="kpi-card__trend is-up">+164 this month</span>
+            </div>
+
+            <div class="kpi-card kpi-card--warning">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="16.2" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">7</span>
+              <span class="kpi-card__label">Open Incidents</span>
+              <span class="kpi-card__trend">2 high severity</span>
+            </div>
+
+            <div class="kpi-card kpi-card--danger">
+              <div class="kpi-card__top">
+                <span class="kpi-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>
+                </span>
+              </div>
+              <span class="kpi-card__value">3</span>
+              <span class="kpi-card__label">Critical Alerts</span>
+              <span class="kpi-card__trend is-down">Requires review</span>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">System Status</div>
+              </div>
+              <div class="progress-row" style="margin-bottom: 18px;">
+                <div class="progress-row__head"><span class="progress-row__label">Threat engine latency</span><span class="progress-row__value">42ms</span></div>
+                <div class="progress-bar"><div class="progress-bar__fill" data-percent="18"></div></div>
+              </div>
+              <div class="progress-row" style="margin-bottom: 18px;">
+                <div class="progress-row__head"><span class="progress-row__label">Scan queue load</span><span class="progress-row__value">64%</span></div>
+                <div class="progress-bar progress-bar--accent"><div class="progress-bar__fill" data-percent="64"></div></div>
+              </div>
+              <div class="progress-row">
+                <div class="progress-row__head"><span class="progress-row__label">Support SLA compliance</span><span class="progress-row__value">96%</span></div>
+                <div class="progress-bar"><div class="progress-bar__fill" data-percent="96"></div></div>
+              </div>
+            </div>
+
+            <div class="dash-panel span-8">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Recent Alerts</div>
+                  <div class="dash-panel__sub">Platform-wide, most recent first</div>
+                </div>
+              </div>
+              <div class="dash-list">
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"></path><line x1="12" y1="9" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"></circle></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Elevated detection rate — EU-West cluster</div>
+                    <div class="dash-list__meta">Ransomware signature spike across 12 accounts</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--danger">Critical</span>
+                    <span class="text-faint" style="font-size:.78rem;">18m ago</span>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 16 14"></polyline></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Scan queue backlog resolved</div>
+                    <div class="dash-list__meta">APAC region · auto-scaled workers</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--safe">Resolved</span>
+                    <span class="text-faint" style="font-size:.78rem;">1h ago</span>
+                  </div>
+                </div>
+                <div class="dash-list__item">
+                  <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M2.5 20c1.2-3.6 3.8-5 6.5-5s5.3 1.4 6.5 5"></path></svg></span>
+                  <div class="dash-list__body">
+                    <div class="dash-list__title">Unusual signup velocity flagged</div>
+                    <div class="dash-list__meta">14 signups from one IP range · under review</div>
+                  </div>
+                  <div class="dash-list__side">
+                    <span class="status-pill status-pill--warning">Watching</span>
+                    <span class="text-faint" style="font-size:.78rem;">3h ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="customers">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Customer Accounts</h2>
+              <p class="dash-section__lead">Recent signups and account health.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto-404>Export CSV</button>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-table-wrap">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Plan</th>
+                    <th>Devices</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                        <span>Jordan Blake<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">jordan.blake@example.com</span></span>
+                      </span>
+                    </td>
+                    <td>Total Protection</td>
+                    <td>4 / 5</td>
+                    <td><span class="status-pill status-pill--safe">Active</span></td>
+                    <td>Jan 14, 2025</td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                        <span>Priya Natarajan<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">priya.n@meridianlaw.com</span></span>
+                      </span>
+                    </td>
+                    <td>Business Guard</td>
+                    <td>38 / 50</td>
+                    <td><span class="status-pill status-pill--safe">Active</span></td>
+                    <td>Jul 2, 2026</td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                        <span>Marcus Webb<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">marcus.webb@outlook.com</span></span>
+                      </span>
+                    </td>
+                    <td>Family Shield</td>
+                    <td>6 / 10</td>
+                    <td><span class="status-pill status-pill--warning">Trial</span></td>
+                    <td>Jul 19, 2026</td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                        <span>Sofia Alvarez<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">sofia@brightpath.io</span></span>
+                      </span>
+                    </td>
+                    <td>Starter</td>
+                    <td>1 / 1</td>
+                    <td><span class="status-pill status-pill--safe">Active</span></td>
+                    <td>Mar 8, 2026</td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">
+                      <span class="cell-flex">
+                        <span class="cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                        <span>Devon Carter<br /><span class="text-faint" style="font-weight:400; font-size:.76rem;">devon.carter@gmail.com</span></span>
+                      </span>
+                    </td>
+                    <td>Total Protection</td>
+                    <td>2 / 5</td>
+                    <td><span class="status-pill status-pill--danger">Payment failed</span></td>
+                    <td>Nov 27, 2025</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="licenses">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">License Inventory</h2>
+              <p class="dash-section__lead">Seat utilization across every plan tier.</p>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-6">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Starter</div>
+                  <div class="dash-panel__sub">1 seat · $4.99/mo</div>
+                </div>
+                <span class="text-dim" style="font-weight:700;">1,240 accounts</span>
+              </div>
+              <div class="progress-bar"><div class="progress-bar__fill" data-percent="91"></div></div>
+              <p class="dash-note">91% seat utilization</p>
+            </div>
+
+            <div class="dash-panel span-6">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Total Protection</div>
+                  <div class="dash-panel__sub">5 seats · $89.99/yr</div>
+                </div>
+                <span class="text-dim" style="font-weight:700;">2,614 accounts</span>
+              </div>
+              <div class="progress-bar progress-bar--accent"><div class="progress-bar__fill" data-percent="78"></div></div>
+              <p class="dash-note">78% seat utilization</p>
+            </div>
+
+            <div class="dash-panel span-6">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Family Shield</div>
+                  <div class="dash-panel__sub">10 seats · $129.99/yr</div>
+                </div>
+                <span class="text-dim" style="font-weight:700;">742 accounts</span>
+              </div>
+              <div class="progress-bar progress-bar--warning"><div class="progress-bar__fill" data-percent="58"></div></div>
+              <p class="dash-note">58% seat utilization</p>
+            </div>
+
+            <div class="dash-panel span-6">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Business Guard</div>
+                  <div class="dash-panel__sub">50 seats · custom pricing</div>
+                </div>
+                <span class="text-dim" style="font-weight:700;">216 accounts</span>
+              </div>
+              <div class="progress-bar"><div class="progress-bar__fill" data-percent="84"></div></div>
+              <p class="dash-note">84% seat utilization</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="threats">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Global Threat Feed</h2>
+              <p class="dash-section__lead">Live incident queue across the entire platform.</p>
+            </div>
+            <span class="status-pill status-pill--neutral">Auto-refreshing</span>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-table-wrap">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>Incident</th>
+                    <th>Severity</th>
+                    <th>Affected</th>
+                    <th>Region</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="is-strong">Ransomware signature spike</td>
+                    <td><span class="status-pill status-pill--danger">Critical</span></td>
+                    <td>12 accounts</td>
+                    <td>EU-West</td>
+                    <td><span class="status-pill status-pill--warning">Investigating</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="View incident"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">Credential-stuffing attempt</td>
+                    <td><span class="status-pill status-pill--warning">High</span></td>
+                    <td>4 accounts</td>
+                    <td>US-East</td>
+                    <td><span class="status-pill status-pill--warning">Mitigating</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="View incident"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">Malicious update-server domain blocked</td>
+                    <td><span class="status-pill status-pill--info">Medium</span></td>
+                    <td>Platform-wide</td>
+                    <td>Global</td>
+                    <td><span class="status-pill status-pill--safe">Contained</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="View incident"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">Signup velocity anomaly</td>
+                    <td><span class="status-pill status-pill--info">Low</span></td>
+                    <td>14 signups</td>
+                    <td>APAC</td>
+                    <td><span class="status-pill status-pill--neutral">Watching</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="View incident"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">Legacy TLS cipher deprecation</td>
+                    <td><span class="status-pill status-pill--neutral">Info</span></td>
+                    <td>Platform-wide</td>
+                    <td>Global</td>
+                    <td><span class="status-pill status-pill--safe">Resolved</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="icon-btn" aria-label="View incident"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="tickets">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Support Queue</h2>
+              <p class="dash-section__lead">Open tickets across all customer accounts.</p>
+            </div>
+            <span class="status-pill status-pill--neutral">23 open</span>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-table-wrap">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Customer</th>
+                    <th>Subject</th>
+                    <th>Priority</th>
+                    <th>Assigned</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="is-strong">#TCK-1042</td>
+                    <td>Jordan Blake</td>
+                    <td>VPN disconnects randomly on iPhone</td>
+                    <td><span class="status-pill status-pill--warning">Medium</span></td>
+                    <td>Nina Osei</td>
+                    <td><span class="status-pill status-pill--warning">In progress</span></td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">#TCK-1058</td>
+                    <td>Priya Natarajan</td>
+                    <td>Bulk seat re-assignment for new hires</td>
+                    <td><span class="status-pill status-pill--info">Low</span></td>
+                    <td>Diego Ramos</td>
+                    <td><span class="status-pill status-pill--neutral">Open</span></td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">#TCK-1061</td>
+                    <td>Marcus Webb</td>
+                    <td>Trial extension request</td>
+                    <td><span class="status-pill status-pill--info">Low</span></td>
+                    <td>Unassigned</td>
+                    <td><span class="status-pill status-pill--neutral">Open</span></td>
+                  </tr>
+                  <tr>
+                    <td class="is-strong">#TCK-1039</td>
+                    <td>Devon Carter</td>
+                    <td>Card declined, seats suspended</td>
+                    <td><span class="status-pill status-pill--danger">High</span></td>
+                    <td>Nina Osei</td>
+                    <td><span class="status-pill status-pill--warning">In progress</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="team">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Analyst &amp; Support Load</h2>
+              <p class="dash-section__lead">Active ticket and incident distribution.</p>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-list dash-list--load">
+              <div class="dash-list__item">
+                <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                <div class="dash-list__body">
+                  <div class="dash-list__title">Nina Osei — Senior Analyst</div>
+                  <div class="dash-list__meta">9 open tickets · 2 incidents</div>
+                </div>
+                <div class="dash-list__meter">
+                  <div class="progress-bar progress-bar--warning"><div class="progress-bar__fill" data-percent="82"></div></div>
+                </div>
+              </div>
+              <div class="dash-list__item">
+                <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                <div class="dash-list__body">
+                  <div class="dash-list__title">Diego Ramos — Support Engineer</div>
+                  <div class="dash-list__meta">5 open tickets · 0 incidents</div>
+                </div>
+                <div class="dash-list__meter">
+                  <div class="progress-bar"><div class="progress-bar__fill" data-percent="46"></div></div>
+                </div>
+              </div>
+              <div class="dash-list__item">
+                <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                <div class="dash-list__body">
+                  <div class="dash-list__title">Priyanka Shah — Threat Analyst</div>
+                  <div class="dash-list__meta">3 open tickets · 3 incidents</div>
+                </div>
+                <div class="dash-list__meter">
+                  <div class="progress-bar progress-bar--accent"><div class="progress-bar__fill" data-percent="68"></div></div>
+                </div>
+              </div>
+              <div class="dash-list__item">
+                <span class="dash-list__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.4-4.5 5-6 8-6s6.6 1.5 8 6"></path></svg></span>
+                <div class="dash-list__body">
+                  <div class="dash-list__title">Tom Whitfield — Support Engineer</div>
+                  <div class="dash-list__meta">6 open tickets · 0 incidents</div>
+                </div>
+                <div class="dash-list__meter">
+                  <div class="progress-bar"><div class="progress-bar__fill" data-percent="51"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="reports">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Reports</h2>
+              <p class="dash-section__lead">12-week protection trend and license capacity.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto-404>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="4" y1="20" x2="20" y2="20"></line></svg>
+              Export
+            </button>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-8">
+              <div class="dash-panel__head">
+                <div>
+                  <div class="dash-panel__title">Protection Events — 12 Week Trend</div>
+                  <div class="dash-panel__sub">Threats detected &amp; blocked per week</div>
+                </div>
+              </div>
+              <div class="report-bars">
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:38%;"></div><span class="report-bars__label">W1</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:52%;"></div><span class="report-bars__label">W2</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:44%;"></div><span class="report-bars__label">W3</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:61%;"></div><span class="report-bars__label">W4</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:58%;"></div><span class="report-bars__label">W5</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:70%;"></div><span class="report-bars__label">W6</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:65%;"></div><span class="report-bars__label">W7</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:79%;"></div><span class="report-bars__label">W8</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:74%;"></div><span class="report-bars__label">W9</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:88%;"></div><span class="report-bars__label">W10</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:82%;"></div><span class="report-bars__label">W11</span></div>
+                <div class="report-bars__col"><div class="report-bars__bar" style="height:95%;"></div><span class="report-bars__label">W12</span></div>
+              </div>
+            </div>
+
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">License Capacity</div>
+              </div>
+              <div class="progress-row" style="margin-bottom: 18px;">
+                <div class="progress-row__head"><span class="progress-row__label">Starter</span><span class="progress-row__value">91%</span></div>
+                <div class="progress-bar"><div class="progress-bar__fill" data-percent="91"></div></div>
+              </div>
+              <div class="progress-row" style="margin-bottom: 18px;">
+                <div class="progress-row__head"><span class="progress-row__label">Total Protection</span><span class="progress-row__value">78%</span></div>
+                <div class="progress-bar progress-bar--accent"><div class="progress-bar__fill" data-percent="78"></div></div>
+              </div>
+              <div class="progress-row" style="margin-bottom: 18px;">
+                <div class="progress-row__head"><span class="progress-row__label">Family Shield</span><span class="progress-row__value">58%</span></div>
+                <div class="progress-bar progress-bar--warning"><div class="progress-bar__fill" data-percent="58"></div></div>
+              </div>
+              <div class="progress-row">
+                <div class="progress-row__head"><span class="progress-row__label">Business Guard</span><span class="progress-row__value">84%</span></div>
+                <div class="progress-bar"><div class="progress-bar__fill" data-percent="84"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-section" id="settings">
+          <div class="dash-section__head">
+            <div>
+              <h2 class="dash-section__title">Admin Settings</h2>
+              <p class="dash-section__lead">Your console profile and platform preferences.</p>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-panel span-8">
+              <div class="profile-head">
+                <div class="profile-head__avatar" data-user-avatar>AM</div>
+                <div>
+                  <div class="profile-head__name" data-user-name>Alex Moreno</div>
+                  <div class="profile-head__email" data-user-email>alex.moreno@stackly.io</div>
+                </div>
+                <span class="status-pill status-pill--info" style="margin-left: auto;" data-user-role>Administrator</span>
+              </div>
+
+              <div class="profile-grid">
+                <div class="field">
+                  <label class="field-label" for="admin-name">Full name</label>
+                  <input class="field-input" type="text" id="admin-name" value="Vamsi Narayanam" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="admin-email">Email address</label>
+                  <input class="field-input" type="email" id="admin-email" value="Vamikirsh.rock@gmail.com" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="admin-title">Title</label>
+                  <input class="field-input" type="text" id="admin-title" value="Platform Operations Lead" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="admin-tz">Time zone</label>
+                  <input class="field-input" type="text" id="admin-tz" value="Eastern Time (US &amp; Canada)" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" data-save-profile>Save changes</button>
+            </div>
+
+            <div class="dash-panel span-4">
+              <div class="dash-panel__head">
+                <div class="dash-panel__title">Console Preferences</div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Critical alert paging</div>
+                  <div class="toggle-row__desc">SMS for severity-critical incidents</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__title">Weekly digest email</div>
+                  <div class="toggle-row__desc">Platform summary every Monday</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+              <div class="toggle-row" style="border-bottom: none;">
+                <div>
+                  <div class="toggle-row__title">Two-factor authentication</div>
+                  <div class="toggle-row__desc">Required for console access</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

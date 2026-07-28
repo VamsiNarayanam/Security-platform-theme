@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="48" viewBox="0 0 210 48" fill="none" color="#E8F1F5" role="img" aria-label="Clay and Co">
+  <rect x="7" y="9" width="13" height="13" rx="3.5" fill="currentColor"/>
+  <rect x="24" y="9" width="13" height="13" rx="3.5" stroke="currentColor" stroke-width="2.4" opacity=".6"/>
+  <rect x="7" y="26" width="13" height="13" rx="3.5" stroke="currentColor" stroke-width="2.4" opacity=".6"/>
+  <rect x="24" y="26" width="13" height="13" rx="3.5" fill="currentColor" opacity=".45"/>
+  <text x="46" y="31" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.01em" fill="currentColor">Clay<tspan font-weight="400" opacity=".7"> &amp; Co</tspan></text>
+</svg>
