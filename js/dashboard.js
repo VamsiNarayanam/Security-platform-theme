@@ -180,10 +180,17 @@
   }
 
   function initQuickActions() {
-    document.querySelectorAll('.quick-action, .icon-btn').forEach(function (btn) {
+    document.querySelectorAll('.quick-action').forEach(function (btn) {
       btn.addEventListener('click', function () {
         btn.classList.add('is-active');
         window.setTimeout(function () { btn.classList.remove('is-active'); }, 260);
+      });
+    });
+
+    document.querySelectorAll('.icon-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.location.href = '404.html';
       });
     });
   }
